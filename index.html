@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>L I B R O</title>
+<meta name="description" content="Cuaderno de trabajo del libro.">
+<meta name="theme-color" content="#EEF2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="L I B R O">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  color-scheme:light dark;
+  --desk:#EEF2F7;--sheet:#FFFFFF;--ink:#1C2330;--soft:#556274;--faint:#7F8B9B;--line:#E1E7EF;
+  --blue-50:#EAF3FB;--blue-100:#DCEAF7;--blue:#2F6DB0;--blue-ink:#24578F;--dash:#B7D0EC;
+  --btn:#2F6DB0;--btn-ink:#FFFFFF;
+  --ok:#1D7542;--ok-bg:#E4F3E9;--warn:#9A5A00;--warn-bg:#FFF1D6;--mute:#5A6677;--mute-bg:#EEF1F5;--bad:#B42318;--bad-bg:#FDECEA;--info:#24578F;--info-bg:#DCEAF7;
+  --bar:rgba(255,255,255,.76);
+  --shadow:0 1px 2px rgba(16,32,56,.06),0 10px 30px rgba(16,32,56,.08);
+  --pop:0 2px 6px rgba(16,32,56,.08),0 18px 40px rgba(16,32,56,.16);
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Inter","Helvetica Neue",Arial,sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --desk:#101318;--sheet:#191D24;--ink:#E6EBF2;--soft:#A7B2C0;--faint:#7E8A99;--line:#2A313C;
+    --blue-50:#172436;--blue-100:#1D3150;--blue:#82B6EF;--blue-ink:#A8CBF3;--dash:#33507A;
+    --btn:#3A7BC4;--btn-ink:#FFFFFF;
+    --ok:#83D3A3;--ok-bg:#15301F;--warn:#F2BA62;--warn-bg:#382810;--mute:#A7B2C0;--mute-bg:#252B34;--bad:#F59A8F;--bad-bg:#3A1A17;--info:#A8CBF3;--info-bg:#1D3150;
+    --bar:rgba(25,29,36,.76);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    --pop:0 2px 6px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16.5px/1.6 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.lock{overflow:hidden}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:8px;z-index:50;background:var(--sheet);padding:8px 12px;border-radius:8px}
+
+/* Barra superior */
+.bar{position:sticky;top:0;z-index:30;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar-in{max-width:1200px;margin:0 auto;height:58px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:650 15px/1 var(--ui);letter-spacing:.2em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none;display:block}
+.menu{margin-left:auto}
+.menu>ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px}
+.menu li{position:relative}
+.top{display:inline-flex;align-items:center;gap:5px;font:650 12.5px/1 var(--ui);letter-spacing:.06em;color:var(--ink);padding:10px;border-radius:9px;background:none;border:0;cursor:pointer;white-space:nowrap}
+.top:hover{background:var(--blue-50);text-decoration:none}
+.top.on{color:var(--blue)}
+.top[aria-expanded="true"]{background:var(--blue-50);color:var(--blue)}
+.chev{width:12px;height:12px;flex:none;transition:transform .18s}
+.top[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 8px);left:0;width:340px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;box-shadow:var(--pop);padding:8px;z-index:40}
+.dd.right{left:auto;right:0}
+.dd[hidden]{display:none}
+.ddq{margin:6px 10px;font:650 11px/1.3 var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.ddi{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:9px 10px;border-radius:10px;color:var(--ink)}
+.ddi:hover{background:var(--blue-50);text-decoration:none}
+.ddi.cur{background:var(--blue-50)}
+.ddi .n{font-weight:600;font-size:15px;line-height:1.3}
+.ddi .d{grid-column:1;font-size:13px;color:var(--soft);line-height:1.35;margin-top:2px}
+.ddi .pn{grid-column:2;grid-row:1/span 2;align-self:center;color:var(--blue)}
+.pen{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.burger{display:none;margin-left:auto;align-items:center;gap:8px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font:650 13px/1 var(--ui);letter-spacing:.04em;cursor:pointer}
+.burger svg{width:18px;height:18px}
+
+/* Menú del móvil */
+.mpanel{position:fixed;left:0;right:0;bottom:0;top:calc(59px + env(safe-area-inset-top));z-index:29;background:var(--desk);overflow:auto;-webkit-overflow-scrolling:touch;padding:12px max(14px,env(safe-area-inset-left)) 48px}
+.mpanel[hidden]{display:none}
+.mrow{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;width:100%;text-align:left;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 8px;color:var(--ink);cursor:pointer}
+.mrow:hover{text-decoration:none}
+.mrow .ml{font:700 14px/1.2 var(--ui);letter-spacing:.07em}
+.mrow .md{grid-column:1;font-size:13.5px;color:var(--soft);margin-top:3px}
+.mrow .chev{grid-column:2;grid-row:1/span 2;width:16px;height:16px;color:var(--faint)}
+.mrow[aria-expanded="true"]{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}
+.mrow[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.mrow.on .ml{color:var(--blue)}
+.mitems{background:var(--sheet);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:4px 8px 8px;margin:0 0 8px}
+.mitems[hidden]{display:none}
+.mitem{display:block;padding:11px 10px;border-radius:10px;color:var(--ink)}
+.mitem:hover{text-decoration:none;background:var(--blue-50)}
+.mitem.cur{background:var(--blue-50)}
+.mitem .n{display:flex;align-items:center;gap:8px;font-weight:600}
+.mitem .n .pen{color:var(--blue)}
+.mitem .d{display:block;font-size:13.5px;color:var(--soft)}
+
+/* Hoja */
+.wrap{max-width:880px;margin:0 auto;padding:26px 16px 40px;outline:none}
+.banner{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:14px}
+.sheet{background:var(--sheet);border-radius:16px;box-shadow:var(--shadow);padding:clamp(22px,5.5vw,56px)}
+.crumbs{margin:0 0 10px;font:650 11.5px/1.3 var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+h1{font:700 clamp(30px,5vw,42px)/1.12 var(--serif);margin:0 0 8px;letter-spacing:-.005em}
+.where{margin:0 0 6px;font-size:13px;color:var(--faint)}
+.block{margin-top:22px;border-radius:14px;padding:18px 20px}
+.block>h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;font:650 11.5px/1.3 var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+.block p{margin:0 0 10px}
+.block p:last-child{margin-bottom:0}
+.purpose{background:var(--blue-50)}
+.purpose p{font-size:17px}
+.example{color:var(--soft)}
+.example b{color:var(--ink);font-weight:600}
+.have{border:1px solid var(--line)}
+.ideas{border:1.5px dashed var(--dash)}
+.ideas ul,.rules{margin:0;padding-left:20px}
+.ideas li,.rules li{margin:0 0 8px}
+.ideas li:last-child,.rules li:last-child{margin-bottom:0}
+.sh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0 10px;font:650 14.5px/1.3 var(--ui)}
+.sh.first{margin-top:0}
+.file{font:500 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);background:var(--mute-bg);padding:4px 7px;border-radius:6px}
+.empty{color:var(--soft);font-size:15px}
+.notxt,.after{color:var(--soft);font-size:14.5px}
+.notxt{margin-top:14px!important}
+.after{margin-top:10px!important}
+.chip{display:inline-flex;align-items:center;font:700 10.5px/1 var(--ui);letter-spacing:.06em;padding:5px 8px;border-radius:999px;white-space:nowrap;text-transform:uppercase}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.mute{background:var(--mute-bg);color:var(--mute)}
+.chip.info{background:var(--info-bg);color:var(--info)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+
+/* Documentos (desplegables dentro de la página) */
+.docs{display:grid;gap:8px}
+.dh{margin:14px 0 0;font:700 16px/1.3 var(--serif)}
+.dh:first-child{margin-top:0}
+.dn{margin:0 0 2px!important;color:var(--soft);font-size:14px}
+details.doc{border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+details.doc>summary{list-style:none;display:flex;align-items:flex-start;gap:12px;padding:12px 14px;cursor:pointer}
+details.doc>summary::-webkit-details-marker{display:none}
+details.doc>summary .chev{margin-top:6px;color:var(--faint)}
+details.doc[open]>summary .chev{transform:rotate(180deg)}
+.kind{flex:none;min-width:44px;text-align:center;font:700 10px/1 var(--ui);letter-spacing:.06em;color:var(--blue-ink);background:var(--blue-100);border-radius:6px;padding:6px 5px;margin-top:2px}
+.dt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tt{font-weight:600;line-height:1.35}
+.by{font-size:13.5px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.dbody{padding:0 14px 14px 70px;font-size:15px}
+.dbody p{margin:0 0 6px}
+.meta{color:var(--faint);font-size:13px;overflow-wrap:anywhere}
+.sub,.links{margin:4px 0 8px;padding-left:18px}
+.sub li,.links li{margin:0 0 4px}
+.links a{display:inline-flex;align-items:center;gap:4px}
+.ext{width:13px;height:13px}
+.muted{color:var(--faint);font-size:13px}
+
+/* Notas de los TXT */
+.notes{display:grid;gap:8px}
+.note{border:1px solid var(--line);border-left:3px solid var(--blue-100);border-radius:10px;padding:12px 14px;background:var(--sheet);font-size:15.5px}
+.note .chip{margin:0 0 8px}
+.note p{margin:0!important;overflow-wrap:anywhere}
+.note ul{margin:4px 0 0;padding-left:20px}
+.add{margin-top:14px!important}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btn-ink);font:650 14.5px/1 var(--ui);padding:12px 16px;border-radius:11px}
+.btn:hover{text-decoration:none;filter:brightness(1.06)}
+
+/* Inicio */
+.big{font-size:clamp(40px,8vw,64px);letter-spacing:.06em;margin-bottom:14px}
+.subtitle{font:600 clamp(19px,2.8vw,23px)/1.35 var(--serif);margin:0}
+.sublabel{margin:4px 0 0;font-size:12.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.intro{margin:18px 0 0;color:var(--soft)}
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin:-2px 0 12px!important}
+.legend .box+span{margin-right:10px}
+.estado{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ecard{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ecard h3{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 6px;font:700 12px/1.3 var(--ui);letter-spacing:.08em}
+.ecard h3 a{color:var(--ink)}
+.ecard h3 span{font-weight:500;letter-spacing:0;color:var(--faint);font-size:12.5px}
+.eitem{display:flex;align-items:center;gap:9px;padding:5px 0;color:var(--ink);font-size:15px;line-height:1.3}
+.box{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--faint);flex:none}
+.box.full{background:var(--blue);border-color:var(--blue)}
+.steps{list-style:none;counter-reset:s;margin:0 0 6px;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:0 0 10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--blue-100);color:var(--blue-ink);font:700 12px/23px var(--ui);text-align:center}
+.foot{max-width:880px;margin:0 auto;padding:0 16px calc(36px + env(safe-area-inset-bottom));text-align:center;color:var(--faint);font-size:12.5px}
+
+@media (max-width:1020px){.menu{display:none}.burger{display:inline-flex}}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:14px 10px 28px}
+  .block{padding:16px 14px}
+  .dbody{padding:0 14px 14px}
+  .purpose p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#/inicio" aria-label="L I B R O, inicio">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true">
+        <defs>
+          <linearGradient id="b-bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#A3CFF6"/><stop offset="1" stop-color="#3B7AC2"/></linearGradient>
+          <linearGradient id="b-pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.8" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5E4F4"/></linearGradient>
+          <linearGradient id="b-pr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.8" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5E4F4"/></linearGradient>
+          <linearGradient id="b-rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F8B94C"/><stop offset="1" stop-color="#E5922A"/></linearGradient>
+        </defs>
+        <rect width="1024" height="1024" rx="228" fill="url(#b-bg)"/>
+        <path d="M512 356 C430 318 300 306 166 330 L166 742 C300 720 430 732 512 776 C594 732 724 720 858 742 L858 330 C724 306 594 318 512 356 Z" fill="#1E4E86"/>
+        <path d="M512 330 C434 290 314 280 190 302 L190 712 C314 692 434 702 512 744 Z" fill="url(#b-pl)"/>
+        <path d="M512 330 C590 290 710 280 834 302 L834 712 C710 692 590 702 512 744 Z" fill="url(#b-pr)"/>
+        <g stroke="#BFD5EC" stroke-width="20" stroke-linecap="round" fill="none"><path d="M240 392 Q350 376 460 398"/><path d="M240 450 Q350 434 460 456"/><path d="M240 508 Q350 492 460 514"/><path d="M240 566 Q350 550 460 572"/><path d="M240 624 Q320 612 400 624"/><path d="M564 398 Q674 376 784 392"/><path d="M564 456 Q674 434 784 450"/><path d="M564 514 Q674 492 784 508"/><path d="M564 572 Q674 550 784 566"/><path d="M624 624 Q704 612 784 624"/></g>
+        <path d="M488 560 L536 560 L536 884 L512 856 L488 884 Z" fill="url(#b-rb)"/>
+      </svg>
+      <span>L I B R O</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Secciones del libro"></nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mpanel">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Menú</span>
+    </button>
+  </div>
+</header>
+<nav class="mpanel" id="mpanel" aria-label="Menú" hidden></nav>
+<main id="main" class="wrap" tabindex="-1"><noscript>Esta web necesita JavaScript para funcionar.</noscript></main>
+<footer class="foot" id="foot"></footer>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Datos fijos ---------- */
+var CFG = { owner: 'manelferrerg', repo: 'libro-c327y', branch: 'main', hecha: '18/12/2026' };
+var MAC = 'L I B R O';
+
+/* Copia de los TXT del día en que se hizo la web. Se usa si no se pueden leer los de GitHub. */
+var TXT_FALLBACK = /*TXT_FALLBACK*/{
+ "entrada": "# ENTRADA · Ideas y archivos que aún no sabes dónde colocar. Una vez por semana, pásalos a su sección.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "idea-central": "# IDEA CENTRAL · La hipótesis que defiende el libro: la idea que sostiene todo lo demás.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "objetivos": "# OBJETIVOS · Lo que el libro quiere conseguir en quien lo lee: qué debe entender, pensar o hacer al terminarlo.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "enfoque": "# ENFOQUE · El ángulo desde el que miras el tema y el tipo de libro que es.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "lector": "# LECTOR · A quién se dirige el libro: qué sabe ya, qué le preocupa y qué busca.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "alcance": "# ALCANCE · Lo que el libro abarca y lo que deja fuera a propósito.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "forma-voz-y-estilo": "# FORMA, VOZ Y ESTILO · Las reglas de cómo escribirás el libro: narrador, tono, lenguaje, ritmo y recursos literarios. El texto del libro no va aquí.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "referencias-literarias": "# REFERENCIAS LITERARIAS · Libros de otros autores que estudias como modelo de cómo escribir, y lo que los analiza.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n# Copiado de la lista «L I B R O» de Recordatorios (exportación del 12/12/2026):\n\nStefan Zweig — Momentos estelares de la humanidad\n\nMuerte de Stefan Zweig\n\nStefan Zweig - Wikipedia, la enciclopedia libre\n\nAquí tienes un chat que alguien pensó que te gustaría ver.\n",
+ "tematica": "# TEMÁTICA · Los grandes temas y preguntas que desarrolla el libro, y sus conceptos clave.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "contenidos": "# CONTENIDOS · Lo que puede acabar escrito en el libro: ideas, argumentos, episodios, ejemplos e historias. Las fuentes van en investigacion-y-fuentes.txt.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "investigacion-y-fuentes": "# INVESTIGACIÓN Y FUENTES · Datos, libros, webs, noticias y documentos, siempre con su fuente. Lo que no has comprobado empieza por SIN CONTRASTAR.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n# Copiado de la lista «L I B R O» de Recordatorios (exportación del 12/12/2026):\n\nEn un estado democrático cual es el número normal de ministerios…\ndemocracia21.org\n\nAltman afirma que la IA podría reducir el PIB, pero mejorar el nivel de vida\n\nKindle\nUn nuevo Contrato Social\n",
+ "estructura-del-libro": "# ESTRUCTURA DEL LIBRO · El índice provisional (título y una línea por capítulo), el criterio de orden y sus versiones.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "titulo": "# TÍTULO · El título del libro y sus variantes. La web muestra la primera idea como título provisional.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n# Copiado de la lista «L I B R O» de Recordatorios (exportación del 12/12/2026):\n\nCIUDADANOS EN EL CENTRO - Cambio de las reglas del juego\n",
+ "sinopsis": "# SINOPSIS · El libro contado en pocas líneas: de qué trata, qué defiende y por qué leerlo.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "comparables": "# COMPARABLES · Libros ya publicados parecidos al tuyo.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n",
+ "via-de-publicacion": "# VÍA DE PUBLICACIÓN · Editorial, agente o autoedición.\n# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.\n\n"
+};
+
+var I = {
+  chev: '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pen: '<svg class="pen" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.6 3.4l3 3-9.4 9.4-3.6.6.6-3.6zM11.6 5.4l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ext: '<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+/* Menú: mismo orden que la carpeta «L I B R O» y que Recordatorios */
+var MENU = [
+  { id: 'inicio', label: 'INICIO', page: 'inicio', desc: 'Estado del libro, cómo se trabaja y normas' },
+  { id: 'entrada', label: 'ENTRADA', page: 'entrada', desc: 'Ideas y archivos que aún no sabes dónde colocar' },
+  { id: 'concepto', label: 'CONCEPTO', q: 'Qué libro es', items: ['idea-central', 'objetivos', 'enfoque', 'lector', 'alcance'] },
+  { id: 'estilo', label: 'ESTILO', q: 'Cómo se escribe', items: ['forma-voz-y-estilo', 'sistema', 'referencias-literarias'] },
+  { id: 'materia', label: 'MATERIA', q: 'De qué trata y en qué se apoya', items: ['tematica', 'contenidos', 'investigacion-y-fuentes'] },
+  { id: 'escritura', label: 'ESCRITURA', q: 'Del índice al texto', items: ['estructura-del-libro', 'manuscrito-y-edicion', 'descartes'] },
+  { id: 'publicacion', label: 'PUBLICACIÓN', q: 'Cómo llega al lector', items: ['titulo', 'sinopsis', 'comparables', 'via-de-publicacion'] },
+  { id: 'archivo', label: 'ARCHIVO', page: 'archivo', desc: 'Versiones sustituidas, pruebas y duplicados' }
+];
+
+var PAGES = {
+  'inicio': { title: 'L I B R O' },
+
+  'entrada': {
+    title: 'Entrada', desc: 'Ideas y archivos que aún no sabes dónde colocar', mac: '00 ENTRADA', txt: 'entrada',
+    purpose: 'Notas y archivos nuevos que aún no sabes dónde colocar. Apúntalos aquí y sigue. Una vez por semana, pásalos a su sección hasta dejar esto vacío.',
+    docs: [
+      { k: 'PDF', t: 'Exportación de la lista «L I B R O» de Recordatorios', d: 'La lista de Recordatorios en PDF, con sus apartados y sus notas.', f: 'Reminders.pdf', date: '12/12/2026' }
+    ],
+    ideas: [
+      'Una vez por semana, pásame lo que haya aquí y te digo a qué sección va cada cosa.',
+      'Si algo empieza por un verbo (comprobar, leer, decidir…), es una tarea: va a Recordatorios, en PENDIENTES.'
+    ]
+  },
+
+  'idea-central': {
+    title: 'Idea central', desc: 'La hipótesis que defiende el libro', mac: '01 CONCEPTO Y PROPÓSITO', txt: 'idea-central',
+    purpose: 'La hipótesis que defiende el libro: la idea que sostiene todo lo demás.',
+    ideas: [
+      'Escríbela en una sola frase de menos de 25 palabras. Si no cabe, todavía no está clara.',
+      'Pregúntate qué tendría que pasar para que fuera falsa.',
+      'Cuando la tengas, pásala por tu protocolo steelman: te dirá cuál es su punto más débil.'
+    ]
+  },
+  'objetivos': {
+    title: 'Objetivos', desc: 'Qué debe entender, pensar o hacer quien lo lea', mac: '01 CONCEPTO Y PROPÓSITO', txt: 'objetivos',
+    purpose: 'Lo que el libro quiere conseguir en quien lo lee: qué debe entender, pensar o hacer al terminarlo.',
+    ideas: [
+      'Tres objetivos como máximo, cada uno en una frase: «Que quien lo lea entienda…», «Que pueda…».',
+      'Separa lo que quieres que sepa de lo que quieres que haga.'
+    ]
+  },
+  'enfoque': {
+    title: 'Enfoque', desc: 'Desde dónde miras el tema y qué tipo de libro es', mac: '01 CONCEPTO Y PROPÓSITO', txt: 'enfoque',
+    purpose: 'El ángulo desde el que miras el tema y el tipo de libro que es: ensayo, crónica, propuesta…',
+    ideas: [
+      'Una posibilidad en la línea de tu estilo: un ensayo hecho de momentos decisivos, como «Momentos estelares». Cada capítulo, un instante en que se decidió algo sobre el contrato social, los impuestos o la tecnología.',
+      'Decide si el libro explica, propone o advierte. Puede hacer las tres cosas, pero una manda.'
+    ]
+  },
+  'lector': {
+    title: 'Lector', desc: 'A quién se dirige el libro', mac: '01 CONCEPTO Y PROPÓSITO', txt: 'lector',
+    purpose: 'A quién se dirige el libro: qué sabe ya, qué le preocupa y qué busca al leerlo.',
+    ideas: [
+      'Descríbelo como una persona concreta: edad, oficio, qué lee y qué sabe de inteligencia artificial y de política.',
+      'Apunta qué palabras tendrías que explicarle (por ejemplo, «capacidad fiscal») y cuáles no.'
+    ]
+  },
+  'alcance': {
+    title: 'Alcance', desc: 'Qué entra en el libro y qué queda fuera', mac: '01 CONCEPTO Y PROPÓSITO', txt: 'alcance',
+    purpose: 'Los límites del libro: lo que abarca y lo que deja fuera a propósito. Si un material queda fuera de esos límites, no entra, por bueno que sea.',
+    example: '«Doce momentos decisivos de la medicina; cada capítulo, un solo día; las epidemias quedan fuera».',
+    ideas: [
+      'Fija tres límites: de qué países hablas, de qué época y qué temas dejas fuera aunque te interesen.',
+      'Decide si la propuesta de ministerios es el centro del libro o un capítulo.'
+    ]
+  },
+
+  'forma-voz-y-estilo': {
+    title: 'Forma, voz y estilo', desc: 'Las reglas de cómo escribirás el libro', mac: '02 FORMA, VOZ Y ESTILO', txt: 'forma-voz-y-estilo',
+    purpose: 'Las reglas de cómo escribirás el libro: narrador, tono, lenguaje, ritmo y recursos literarios. El texto que escribes no va aquí, sino en Manuscrito y edición.',
+    example: 'Contar como Zweig, con el tono contenido de Carmen Gauger y sin exclamaciones.',
+    docs: [
+      { k: 'DOCX', t: 'Ficha de estilo — El Zweig de Gauger (verificada)', d: 'La ficha del estilo, en su versión verificada.', f: 'Ficha de estilo - El Zweig de Gauger (verificada).docx', date: '04/12/2026' },
+      { k: 'PDF', t: 'Críticas constructivas a la ficha de estilo', d: 'Las críticas a la ficha. La Referencia del estilo, en el Sistema, recoge la respuesta a cada una.', f: 'CRÍTICAS CONSTRUCTIVAS A LA FICHA DE ESTILO.pdf', date: '04/12/2026' }
+    ],
+    ideas: [
+      'Decide quién narra: tú, en primera persona, o un narrador que ya conoce el desenlace, como en «Momentos estelares».',
+      'Decide cómo empieza cada capítulo: con una fecha y una escena, o con la idea.'
+    ]
+  },
+  'sistema': {
+    title: 'Sistema «El Zweig de Carmen Gauger»', desc: 'Cómo se convierten y se revisan tus textos', mac: '02 FORMA, VOZ Y ESTILO › SISTEMA',
+    purpose: 'Las reglas para convertir tus textos al estilo de «Momentos estelares de la humanidad» (Stefan Zweig, traducción de Carmen Gauger) y para revisarlos. Los originales están en el proyecto P. LIBRO de Claude; en la carpeta hay copias en PDF.',
+    docs: [
+      { k: 'PDF', t: '00 Instrucciones del proyecto', c: [['Vigente · 2.2', 'info']], d: 'Las palabras clave «Convierte» y «Comprueba», la regla de oro (no inventar nada) y dónde se guarda cada trabajo.', f: '00 INSTRUCCIONES DEL PROYECTO v2.2.pdf', date: '12/12/2026' },
+      { k: 'PDF', t: '01 Herramienta de conversión', c: [['Vigente · 2.2', 'info']], d: 'Cómo se convierte un texto: los modos (fiel, miniatura y ensayo), los niveles I a III y el bloque de control.', f: '01 HERRAMIENTA DE CONVERSIÓN v2.2.pdf', date: '12/12/2026' },
+      { k: 'PDF', t: '02 Lista de comprobación', c: [['Vigente · 2.2', 'info']], d: 'Cómo se revisa cada conversión: SÍ, NO o NO APLICA en cada punto, techos contados con código y veredicto final.', f: '02 LISTA DE COMPROBACIÓN v2.2.pdf', date: '12/12/2026' },
+      { k: 'PDF', t: '03 Referencia del estilo', c: [['Vigente · 2.2', 'info']], d: 'El porqué del sistema: las herramientas por función, la lengua, los techos, el mapa del libro, los errores de imitación y los ejemplos.', f: '03 REFERENCIA DEL ESTILO v2.2.pdf', date: '12/12/2026' },
+      { k: 'PDF', t: '04 Registro de cambios', c: [['Vigente · 2.2', 'info']], d: 'Las versiones del sistema y qué cambió en cada una.', f: '04 REGISTRO DE CAMBIOS v2.2.pdf', date: '12/12/2026' }
+    ],
+    after: 'La versión anterior (2.1) está en Archivo.',
+    noTxt: 'Esta sección no tiene TXT: el sistema solo cambia cuando tú lo pides, con una versión nueva.',
+    ideas: [
+      'Cuando hayas convertido tres o cuatro textos, revisemos juntos si algún techo es demasiado estricto o demasiado flojo.'
+    ]
+  },
+  'referencias-literarias': {
+    title: 'Referencias literarias', desc: 'Libros que estudias como modelo de cómo escribir', mac: '03 REFERENCIAS LITERARIAS', txt: 'referencias-literarias',
+    purpose: 'Libros de otros autores que estudias como modelo de cómo escribir, y todo lo que los analiza. Si un libro te interesa por lo que cuenta y no por cómo está escrito, va en Investigación y fuentes.',
+    example: '«Momentos estelares de la humanidad», «Novela de ajedrez» y tus notas sobre Stefan Zweig.',
+    docs: [
+      { k: 'OBRA', t: '«Momentos estelares de la humanidad»', by: 'Stefan Zweig · traducción de Carmen Gauger (Alianza, 2023)', c: [['Modelo de estilo', 'info']], d: 'El libro que sirve de modelo para escribir el tuyo.' },
+      { k: 'PDF', t: 'Estudio de «Momentos estelares de la humanidad»', d: 'El estudio de la obra hecho para el proyecto, con el cotejo del original alemán en el prólogo y en «Cicerón».', f: 'estudio_momentos_estelares_zweig.pdf', date: '03/12/2026' }
+    ],
+    ideas: [
+      'Si quieres un segundo modelo del mismo autor: «Castellio contra Calvino», de Zweig, cuenta un debate de ideas como un duelo entre dos personas.',
+      'Apunta aquí los pasajes de «Momentos estelares» que quieras imitar, con su página.'
+    ]
+  },
+
+  'tematica': {
+    title: 'Temática', desc: 'Los grandes temas y preguntas del libro', mac: '04 TEMÁTICA', txt: 'tematica',
+    purpose: 'Los grandes temas y preguntas que el libro desarrolla, y sus conceptos clave.',
+    example: '¿Cuántos ministerios necesita un Estado democrático?',
+    ideas: [
+      'Partir de los cuatro temas de la base de conocimiento: contrato social, capacidad fiscal del Estado, impacto de la IA y control democrático de la tecnología.',
+      'Convierte cada tema en una pregunta, como la de los ministerios. Una pregunta por idea.'
+    ]
+  },
+  'contenidos': {
+    title: 'Contenidos', desc: 'Ideas, argumentos, episodios y ejemplos', mac: '05 CONTENIDOS', txt: 'contenidos',
+    purpose: 'Lo que puede acabar escrito en el libro: tus ideas, argumentos, episodios, ejemplos e historias. Los datos y las fuentes que lo respaldan no van aquí, sino en Investigación y fuentes.',
+    example: 'La propuesta de ministerios que tú defiendas.',
+    ideas: [
+      'Cada idea, en una línea: qué afirmas. Si tiene fuente, apunta solo su nombre; la ficha completa va en Investigación y fuentes.',
+      'Apunta también escenas: momentos concretos que muestren una idea, como hace Zweig.'
+    ]
+  },
+  'investigacion-y-fuentes': {
+    title: 'Investigación y fuentes', desc: 'Datos, obras y documentos, con su fuente', mac: '06 INVESTIGACIÓN Y FUENTES', txt: 'investigacion-y-fuentes',
+    purpose: 'Lo que necesitas saber y poder demostrar: datos, libros, webs, noticias y documentos, siempre con su fuente. Lo que aún no has comprobado empieza por «SIN CONTRASTAR»; cuando lo compruebes, cámbialo por «CONTRASTADO». Cada cita textual va con su fuente y su página.',
+    docs: [
+      { h: 'Base de conocimiento', n: 'Las obras en las que se apoya la hipótesis del libro: una carpeta por obra, con sus sinopsis y análisis.' },
+      { k: 'OBRA', t: '«Del contrato social»', by: 'Jean-Jacques Rousseau', c: [['Obra original', 'mute']], d: 'Obra original, en su carpeta.' },
+      { k: 'OBRA', t: '«Un nuevo contrato social. Gobernar un mundo con inteligencias no humanas»', by: 'José Ignacio Latorre', c: [['Obra original', 'mute']], d: 'Obra original, en su carpeta, con su sinopsis.', sub: [['Sinopsis', 'CONTRASTADO', 'ok', '13/12/2026']] },
+      { k: 'OBRA', t: '«Magnifica Humanitas»', by: 'León XIV · carta encíclica del 15 de mayo de 2026', c: [['Obra original', 'mute']], d: 'Obra original, en su carpeta, con su sinopsis.', sub: [['Sinopsis', 'SIN CONTRASTAR', 'warn', '13/12/2026']] },
+      { k: 'PDF', t: 'Síntesis integradora: Rousseau, Latorre y «Magnifica Humanitas»', c: [['Sin contrastar', 'warn']], d: 'Síntesis de las tres obras.', f: 'SIN CONTRASTAR Síntesis integradora - Rousseau, Latorre y Magnifica Humanitas.pdf', date: '13/12/2026' },
+      { h: 'Otros documentos', n: 'Están sueltos dentro de BASE DE CONOCIMIENTO.' },
+      { k: 'PDF', t: '«15 ministerios: el tamaño razonable de un Gobierno, país por país y euro a euro»', d: 'Nota de investigación. Dentro pone «RESPUESTA CONTRASTADA».', f: '15 ministerios: el tamaño razonable de un Gobierno, país por país….pdf', date: '13/12/2026' },
+      { k: 'PDF', t: '«¿Cómo y por qué los Estados construyen, mantienen o pierden capacidad fiscal…?»', d: 'Pregunta de investigación sobre la capacidad fiscal del Estado.', f: 'PREGUNTA ¿Cómo y por qué los Estados construyen, mantienen o pierden capacidad….pdf', date: '13/12/2026' },
+      { k: 'PDF', t: '«La OCDE publica el paquete side-by-side sobre el segundo pilar del impuesto mínimo global: revisión detallada»', by: 'EY Tax News · 16 de enero de 2026', f: 'La OCDE publica el paquete side-by-side sobre el segundo pilar del impuesto mínimo global: revisión .pdf', date: '13/12/2026' },
+      { k: 'PDF', t: '«Sistema de lado a lado del segundo pilar de la OCDE y nuevos puertos seguros»', by: 'Mayer Brown · 15 de enero de 2026', f: 'Sistema Side-by-Side del segundo pilar de la OCDE y nuevos puertos seguros | Perspectivas | Mayer Br.pdf', date: '13/12/2026' },
+      { k: 'PDF', t: '«Pilar Dos: acuerdo de paquete side-by-side confirmado por la OCDE»', by: 'RSM Irlanda', f: 'Pilar Dos - Acuerdo de paquete side-by-side confirmado por la OCDE | RSM Irlanda.pdf', date: '13/12/2026' },
+      { k: 'PDF', t: '«El Comité de Negociación Intergubernamental de las Naciones Unidas avanza en las negociaciones sobre la Convención Marco…»', by: 'EY Tax News · 28 de agosto de 2026', f: 'El Comité de Negociación Intergubernamental de las Naciones Unidas avanza en las negociaciones sobre.pdf', date: '13/12/2026' },
+      { k: 'PDF', t: 'Fuentes con enlace — «Un nuevo contrato social»', d: 'Las fuentes que cita el libro de Latorre, con sus enlaces.', f: 'Fuentes con enlace - Un nuevo contrato social.pdf', date: '13/12/2026' },
+      { k: 'RTF', t: 'Enlaces de interés', f: 'Enlaces de interés.rtf', date: '13/12/2026', links: [['Democracia21', 'https://democracia21.es/'], ['Singularidad de la IA — Newsweek', 'https://www.newsweek.com/sam-altman-says-the-ai-singularity-is-near-what-it-means-for-you-12800452'], ['Singularidad de la IA — Perplexity', 'https://www.perplexity.ai/page/43b16ff3-f4c1-42df-9a06-cc20e328876f']] }
+    ],
+    ideas: [
+      'Comprueba la sinopsis de «Magnifica Humanitas» y la síntesis integradora: siguen SIN CONTRASTAR.',
+      '«15 ministerios» dice dentro «RESPUESTA CONTRASTADA», pero su nombre no lleva «CONTRASTADO» delante.',
+      'En Recordatorios pone democracia21.org y en «Enlaces de interés», democracia21.es: conviene dejar solo la buena.',
+      'Para los documentos sueltos, una carpeta «Capacidad fiscal del Estado» podría reunir la pregunta y los artículos de EY, Mayer Brown y RSM.'
+    ]
+  },
+
+  'estructura-del-libro': {
+    title: 'Estructura del libro', desc: 'Índice provisional y criterio de orden', mac: '07 ESTRUCTURA DEL LIBRO', txt: 'estructura-del-libro',
+    purpose: 'El índice provisional —título y una línea por capítulo—, el criterio de orden y las versiones del índice.',
+    example: 'Alianza ordena las catorce miniaturas de Zweig por la fecha de los hechos; la edición de Salzburgo, por el orden en que se añadieron al libro. Con el mismo material salen dos libros distintos.',
+    ideas: [
+      'Empieza con cinco capítulos de una línea cada uno; ya los cambiarás.',
+      'Decide el criterio de orden: por fechas, como Alianza ordena a Zweig, o por el hilo del argumento.'
+    ]
+  },
+  'manuscrito-y-edicion': {
+    title: 'Manuscrito y edición', desc: 'Borradores, versiones y correcciones', mac: '08 MANUSCRITO Y EDICIÓN',
+    purpose: 'El texto del libro: borradores, versiones y correcciones. Cada texto tiene su carpeta, «AAAA-MM-DD Título breve», con «1 ORIGINAL», «2 CONVERSIÓN» y «3 COMPROBACIÓN».',
+    example: 'El primer borrador de un capítulo y su versión corregida.',
+    noTxt: 'Esta sección no tiene TXT: los textos pasan por «Convierte» y «Comprueba» en el proyecto P. LIBRO y se guardan en la carpeta.',
+    ideas: [
+      'Empieza por el texto que tengas más claro; no hace falta escribir en orden.',
+      'Cada texto pasa por «Convierte» y, cuando quieras revisarlo, por «Comprueba».'
+    ]
+  },
+  'descartes': {
+    title: 'Descartes', desc: 'Lo que cortas, por si lo recuperas', mac: '09 DESCARTES',
+    purpose: 'Lo que cortas del manuscrito, guardado por si quieres recuperarlo.',
+    noTxt: 'Esta sección no tiene TXT: lo que se descarta sale del manuscrito.',
+    ideas: [
+      'Guarda cada corte con la fecha y el nombre del texto del que sale.'
+    ]
+  },
+
+  'titulo': {
+    title: 'Título', desc: 'El título y sus variantes', mac: '10 PUBLICACIÓN', txt: 'titulo',
+    purpose: 'El título del libro y sus variantes, hasta decidir el definitivo. La primera idea de tus notas es el título provisional que sale en INICIO.',
+    ideas: [
+      'Prueba el título solo, sin subtítulo: ¿se entiende de qué trata?',
+      'Apunta aquí cada variante que se te ocurra, aunque no te convenza.'
+    ]
+  },
+  'sinopsis': {
+    title: 'Sinopsis', desc: 'El libro contado en pocas líneas', mac: '10 PUBLICACIÓN', txt: 'sinopsis',
+    purpose: 'El libro contado en pocas líneas: de qué trata, qué defiende y por qué leerlo.',
+    ideas: [
+      'Escríbela en tres frases: el problema, tu hipótesis y lo que gana quien lo lea.'
+    ]
+  },
+  'comparables': {
+    title: 'Comparables', desc: 'Libros parecidos ya publicados', mac: '10 PUBLICACIÓN', txt: 'comparables',
+    purpose: 'Libros ya publicados parecidos al tuyo. Sirven para situar el libro y para presentarlo a una editorial.',
+    ideas: [
+      '«Un nuevo contrato social», de José Ignacio Latorre, puede ser el primero de la lista.',
+      'Busca tres o cuatro más, publicados en los últimos cinco años.'
+    ]
+  },
+  'via-de-publicacion': {
+    title: 'Vía de publicación', desc: 'Editorial, agente o autoedición', mac: '10 PUBLICACIÓN', txt: 'via-de-publicacion',
+    purpose: 'Cómo se publicará el libro: editorial, agente o autoedición.',
+    ideas: [
+      'Cada vía pide un material distinto: una propuesta editorial, una carta para el agente o la maquetación propia. Decídelo antes de preparar nada.'
+    ]
+  },
+
+  'archivo': {
+    title: 'Archivo', desc: 'Versiones sustituidas, pruebas y duplicados', mac: '99 ARCHIVO',
+    purpose: 'Versiones sustituidas, pruebas y duplicados. No se borra nada: lo que se sustituye pasa aquí.',
+    noTxt: 'Esta sección no tiene TXT: aquí solo llega lo que se sustituye.',
+    docs: [
+      { k: 'PDF', t: 'Sistema «El Zweig de Carmen Gauger», versión 2.1', c: [['Sustituido', 'mute']], d: 'Los cinco documentos de la versión 2.1: instrucciones, herramienta de conversión, lista de comprobación, referencia del estilo y registro de cambios.', date: '04/12/2026' },
+      { k: 'PDF', t: 'LEEME, versión 2.1', c: [['Sustituido', 'mute']], f: '00 LEEME v2.1 (sustituido).pdf', date: '04/12/2026' },
+      { k: 'PDF', t: 'LEEME del 12/12/2026', c: [['Sustituido', 'mute']], f: 'LEEME 2026-12-12 (sustituido).pdf', date: '13/12/2026' },
+      { k: 'PDF', t: 'Ficha de estilo, versión 2', c: [['Sustituida', 'mute']], f: 'Ficha de estilo v2 (sustituida).pdf', date: '04/12/2026' },
+      { k: 'PDF', t: 'Ficha de estilo del Zweig de Gauger', f: 'Ficha estilo zweig gauger.pdf', date: '04/12/2026' },
+      { k: 'MD', t: 'Ficha de estilo, versión de trabajo de Claude', f: 'ficha-estilo-zweig-gauger CLAUDE.md', date: '03/12/2026' },
+      { k: 'PDF', t: 'Sinopsis de «Un nuevo contrato social» con 17 ejemplos', c: [['Sustituida', 'mute']], f: 'Sinopsis de Un nuevo Contrato Social - José Ignacio Latorre con 17 ejemplos (sustituida).pdf', date: '13/12/2026' }
+    ]
+  }
+};
+
+/* ---------- Utilidades ---------- */
+var STATE = { txt: {}, mode: 'preview' };
+for (var key in TXT_FALLBACK) { STATE.txt[key] = TXT_FALLBACK[key]; }
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function linkify(s) {
+  return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
+function ghFile(n) {
+  return 'https://github.com/' + CFG.owner + '/' + CFG.repo + '/blob/' + CFG.branch + '/textos/' + n + '.txt';
+}
+function groupOf(pid) {
+  for (var i = 0; i < MENU.length; i++) {
+    var m = MENU[i];
+    if (m.page === pid) return m;
+    if (m.items && m.items.indexOf(pid) >= 0) return m;
+  }
+  return null;
+}
+/* Un TXT: se quitan las líneas que empiezan por # y cada bloque separado por una línea en blanco es una idea */
+function parseTxt(raw) {
+  var lines = String(raw || '').replace(/\r\n?/g, '\n').split('\n').filter(function (l) { return !/^\s*#/.test(l); });
+  return lines.join('\n').split(/\n\s*\n/).map(function (b) { return b.replace(/^\s+|\s+$/g, ''); }).filter(Boolean);
+}
+function notesOf(name) { return name ? parseTxt(STATE.txt[name]) : []; }
+function docsCount(p) { return (p.docs || []).filter(function (d) { return !d.h; }).length; }
+function hasMaterial(pid) {
+  var p = PAGES[pid];
+  return !!p && (docsCount(p) > 0 || notesOf(p.txt).length > 0);
+}
+function tituloProvisional() {
+  var b = notesOf('titulo')[0];
+  if (!b) return '';
+  return b.replace(/^t[íi]tulo provisional:?\s*/i, '').split('\n').filter(Boolean).join(' — ');
+}
+function nextEmpty() {
+  var order = [];
+  MENU.forEach(function (m) { if (m.items) order = order.concat(m.items); });
+  for (var i = 0; i < order.length; i++) { if (!hasMaterial(order[i])) return order[i]; }
+  return null;
+}
+
+/* ---------- Piezas ---------- */
+var STATUS = [['SIN CONTRASTAR', 'warn'], ['CONTRASTADO', 'ok'], ['APTO CON CAMBIOS', 'warn'], ['NO APTO', 'bad'], ['APTO', 'ok']];
+function noteCard(block) {
+  var chip = '', text = block;
+  for (var i = 0; i < STATUS.length; i++) {
+    var re = new RegExp('^' + STATUS[i][0] + '(?![A-Za-zÁÉÍÓÚÑáéíóúñ])[\\s:.,–—-]*', 'i');
+    if (re.test(text)) { chip = '<span class="chip ' + STATUS[i][1] + '">' + STATUS[i][0] + '</span>'; text = text.replace(re, ''); break; }
+  }
+  var out = '', inList = false;
+  text.split('\n').forEach(function (l) {
+    var m = l.match(/^\s*[-•]\s+(.*)$/);
+    if (m) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + linkify(m[1]) + '</li>'; }
+    else { if (inList) { out += '</ul>'; inList = false; } out += '<p>' + linkify(l) + '</p>'; }
+  });
+  if (inList) out += '</ul>';
+  return '<div class="note">' + chip + out + '</div>';
+}
+function chipHtml(c) { return '<span class="chip ' + c[1] + '">' + esc(c[0]) + '</span>'; }
+function docHtml(d) {
+  if (d.h) return '<h3 class="dh">' + esc(d.h) + '</h3>' + (d.n ? '<p class="dn">' + esc(d.n) + '</p>' : '');
+  var chips = (d.c || []).map(chipHtml).join('');
+  var body = '';
+  if (d.d) body += '<p>' + esc(d.d) + '</p>';
+  if (d.sub) body += '<ul class="sub">' + d.sub.map(function (s) {
+    return '<li>' + esc(s[0]) + ' <span class="chip ' + s[2] + '">' + esc(s[1]) + '</span>' + (s[3] ? ' <span class="muted">· ' + esc(s[3]) + '</span>' : '') + '</li>';
+  }).join('') + '</ul>';
+  if (d.links) body += '<ul class="links">' + d.links.map(function (l) {
+    return '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + I.ext + '</a></li>';
+  }).join('') + '</ul>';
+  var meta = [];
+  if (d.f) meta.push('Archivo: ' + esc(d.f));
+  if (d.date) meta.push(esc(d.date));
+  if (meta.length) body += '<p class="meta">' + meta.join(' · ') + '</p>';
+  return '<details class="doc"><summary><span class="kind">' + esc(d.k || '') + '</span><span class="dt"><span class="tt">' + esc(d.t) + '</span>' +
+    (d.by ? '<span class="by">' + esc(d.by) + '</span>' : '') + (chips ? '<span class="chips">' + chips + '</span>' : '') +
+    '</span>' + I.chev + '</summary><div class="dbody">' + body + '</div></details>';
+}
+
+/* ---------- Páginas ---------- */
+function renderPage(pid) {
+  var p = PAGES[pid], g = groupOf(pid);
+  var notes = notesOf(p.txt), nd = docsCount(p), has = nd > 0 || notes.length > 0;
+  var h = '<article class="sheet">';
+  if (g && g.items) h += '<p class="crumbs">' + esc(g.label) + ' <span aria-hidden="true">›</span> ' + esc(g.q) + '</p>';
+  h += '<h1>' + esc(p.title) + '</h1>';
+  h += '<p class="where">En tu Mac: ' + esc(MAC + ' › ' + p.mac) + '</p>';
+
+  h += '<section class="block purpose"><h2>Para qué sirve</h2><p>' + esc(p.purpose) + '</p>' +
+    (p.example ? '<p class="example"><b>Ejemplo:</b> ' + esc(p.example) + '</p>' : '') + '</section>';
+
+  h += '<section class="block have"><h2>Lo que tienes ' + (has ? '<span class="chip info">Con material</span>' : '<span class="chip mute">Vacía</span>') + '</h2>';
+  h += '<h3 class="sh first">En la carpeta</h3>';
+  h += nd > 0 ? '<div class="docs">' + p.docs.map(docHtml).join('') + '</div>' : '<p class="empty">Nada todavía.</p>';
+  if (p.after) h += '<p class="after">' + esc(p.after) + '</p>';
+  if (p.txt) {
+    h += '<h3 class="sh">Tus notas <span class="file">textos/' + esc(p.txt) + '.txt</span></h3>';
+    h += notes.length ? '<div class="notes">' + notes.map(noteCard).join('') + '</div>' : '<p class="empty">Aún no has escrito nada aquí.</p>';
+    h += '<p class="add"><a class="btn" href="' + ghFile(p.txt) + '" target="_blank" rel="noopener">' + I.pen + 'Añadir en GitHub</a></p>';
+  } else if (p.noTxt) {
+    h += '<p class="notxt">' + esc(p.noTxt) + '</p>';
+  }
+  h += '</section>';
+
+  if (p.ideas && p.ideas.length) {
+    h += '<section class="block ideas"><h2>Propuestas de Claude</h2><ul>' + p.ideas.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></section>';
+  }
+  return h + '</article>';
+}
+
+function renderInicio() {
+  var t = tituloProvisional();
+  var h = '<article class="sheet">';
+  h += '<h1 class="big">L I B R O</h1>';
+  if (t) h += '<p class="subtitle">«' + esc(t) + '»</p><p class="sublabel">Título provisional</p>';
+  h += '<p class="intro">El cuaderno de trabajo del libro: lo que hay en la carpeta «L I B R O» de tu Mac y en tus notas, en el mismo orden que la carpeta y que Recordatorios.</p>';
+
+  h += '<section class="block have"><h2>Estado del libro</h2>';
+  h += '<p class="legend"><span class="box full"></span><span>con material</span><span class="box"></span><span>vacía</span></p><div class="estado">';
+  MENU.forEach(function (m) {
+    if (m.id === 'inicio') return;
+    var ids = m.items || [m.page];
+    var n = ids.filter(hasMaterial).length;
+    h += '<div class="ecard"><h3><a href="#/' + ids[0] + '">' + esc(m.label) + '</a><span>' + n + ' de ' + ids.length + '</span></h3>';
+    ids.forEach(function (id) {
+      h += '<a class="eitem" href="#/' + id + '"><span class="box' + (hasMaterial(id) ? ' full' : '') + '"></span>' + esc(PAGES[id].title) + '</a>';
+    });
+    h += '</div>';
+  });
+  h += '</div></section>';
+
+  h += '<section class="block have"><h2>Cómo se trabaja</h2>';
+  h += '<h3 class="sh first">Para escribir, en el proyecto P. LIBRO de Claude</h3><ol class="steps">' +
+    '<li>Escribe «Convierte» y pega el texto. Puedes añadir opciones: «miniatura», «nivel I», «nivel III», «tercera persona», «ortografía de la edición», «solo texto».</li>' +
+    '<li>Claude entrega el texto convertido con un bloque de control y lo guarda en Manuscrito y edición.</li>' +
+    '<li>Cuando quieras revisarlo, escribe «Comprueba». Claude entrega el informe con el veredicto: APTO, APTO CON CAMBIOS o NO APTO.</li>' +
+    '<li>Si no es APTO, Claude lo corrige y lo vuelve a comprobar hasta que lo sea.</li></ol>';
+  h += '<h3 class="sh">Para apuntar una idea desde el móvil, con la app de GitHub</h3><ol class="steps">' +
+    '<li>Entra en su sección y pulsa «Añadir en GitHub»: se abre su TXT.</li>' +
+    '<li>Edítalo: escribe debajo y deja una línea en blanco entre una idea y otra.</li>' +
+    '<li>Guarda con «Commit». En unos minutos aparece aquí.</li></ol>';
+  h += '<h3 class="sh">Para poner al día lo que hay en la carpeta del Mac</h3><p>Escribe «Actualiza la web» en un chat del proyecto P. LIBRO.</p>';
+  h += '</section>';
+
+  h += '<section class="block have"><h2>Normas de la carpeta</h2><ul class="rules">' +
+    '<li>Las carpetas llevan los mismos números y nombres que los apartados de Recordatorios.</li>' +
+    '<li>No se borra nada: lo que se sustituye pasa a Archivo.</li>' +
+    '<li>Lo que no está comprobado lleva delante «SIN CONTRASTAR»; al comprobarlo, «CONTRASTADO». Las obras originales no llevan nada delante.</li>' +
+    '<li>Las tareas (PENDIENTES) solo están en Recordatorios.</li></ul></section>';
+
+  var next = nextEmpty();
+  h += '<section class="block ideas"><h2>Propuestas de Claude</h2><ul>';
+  if (next) h += '<li>Siguiente paso: <a href="#/' + next + '">' + esc(PAGES[next].title) + '</a>. Es lo primero que está vacío, siguiendo el orden del libro.</li>';
+  h += '<li>Ideas, al móvil (en los TXT); tareas, a Recordatorios. Así cada cosa tiene un solo sitio.</li>';
+  h += '</ul></section>';
+  return h + '</article>';
+}
+
+function banner() {
+  if (STATE.mode === 'preview') return '<p class="banner">Vista previa: así se verá la web. El botón «Añadir en GitHub» funcionará cuando el repositorio esté creado.</p>';
+  if (STATE.mode === 'copy') return '<p class="banner">No he podido leer tus notas de GitHub: se muestran las del día en que se hizo la web.</p>';
+  return '';
+}
+
+/* ---------- Menús ---------- */
+function renderMenu(cur) {
+  var g = groupOf(cur);
+  var h = '<ul>';
+  MENU.forEach(function (m) {
+    var on = g && g.id === m.id;
+    if (!m.items) {
+      h += '<li><a class="top' + (on ? ' on' : '') + '" href="#/' + m.page + '"' + (on ? ' aria-current="page"' : '') + ' title="' + esc(m.desc) + '">' + esc(m.label) + '</a></li>';
+      return;
+    }
+    h += '<li><button class="top' + (on ? ' on' : '') + '" type="button" aria-expanded="false" aria-controls="dd-' + m.id + '" data-dd="' + m.id + '">' + esc(m.label) + I.chev + '</button>';
+    h += '<div class="dd" id="dd-' + m.id + '" hidden><p class="ddq">' + esc(m.q) + '</p>';
+    m.items.forEach(function (id) {
+      var p = PAGES[id], c = id === cur;
+      h += '<a class="ddi' + (c ? ' cur' : '') + '" href="#/' + id + '"' + (c ? ' aria-current="page"' : '') + '><span class="n">' + esc(p.title) + '</span><span class="d">' + esc(p.desc) + '</span>' +
+        (p.txt ? '<span class="pn" title="Tiene TXT: se puede editar desde el móvil">' + I.pen + '</span>' : '') + '</a>';
+    });
+    h += '</div></li>';
+  });
+  return h + '</ul>';
+}
+function renderMobile(cur) {
+  var g = groupOf(cur), h = '';
+  MENU.forEach(function (m) {
+    var on = g && g.id === m.id;
+    if (!m.items) {
+      h += '<a class="mrow' + (on ? ' on' : '') + '" href="#/' + m.page + '"><span class="ml">' + esc(m.label) + '</span><span class="md">' + esc(m.desc) + '</span></a>';
+      return;
+    }
+    h += '<div class="mgroup"><button class="mrow' + (on ? ' on' : '') + '" type="button" aria-expanded="' + (on ? 'true' : 'false') + '" aria-controls="mg-' + m.id + '" data-mg="' + m.id + '"><span class="ml">' + esc(m.label) + '</span><span class="md">' + esc(m.q) + '</span>' + I.chev + '</button>';
+    h += '<div class="mitems" id="mg-' + m.id + '"' + (on ? '' : ' hidden') + '>';
+    m.items.forEach(function (id) {
+      var p = PAGES[id];
+      h += '<a class="mitem' + (id === cur ? ' cur' : '') + '" href="#/' + id + '"><span class="n">' + esc(p.title) + (p.txt ? I.pen : '') + '</span><span class="d">' + esc(p.desc) + '</span></a>';
+    });
+    h += '</div></div>';
+  });
+  return h;
+}
+function closeDD() {
+  var open = document.querySelectorAll('[data-dd][aria-expanded="true"]');
+  for (var i = 0; i < open.length; i++) {
+    open[i].setAttribute('aria-expanded', 'false');
+    document.getElementById('dd-' + open[i].getAttribute('data-dd')).hidden = true;
+  }
+}
+function toggleDD(b) {
+  var dd = document.getElementById('dd-' + b.getAttribute('data-dd'));
+  var wasOpen = b.getAttribute('aria-expanded') === 'true';
+  closeDD();
+  if (wasOpen) return;
+  b.setAttribute('aria-expanded', 'true');
+  dd.hidden = false;
+  var r = b.getBoundingClientRect();
+  dd.classList.toggle('right', r.left + 350 > window.innerWidth - 12);
+}
+function setMobile(open) {
+  var p = document.getElementById('mpanel'), b = document.getElementById('burger');
+  p.hidden = !open;
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.classList.toggle('lock', open);
+}
+
+/* ---------- Navegación ---------- */
+function currentId() {
+  var id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  return PAGES[id] ? id : 'inicio';
+}
+function route(keepScroll) {
+  var id = currentId();
+  closeDD();
+  setMobile(false);
+  document.getElementById('menu').innerHTML = renderMenu(id);
+  document.getElementById('mpanel').innerHTML = renderMobile(id);
+  document.getElementById('main').innerHTML = banner() + (id === 'inicio' ? renderInicio() : renderPage(id));
+  document.title = id === 'inicio' ? 'L I B R O' : PAGES[id].title + ' · L I B R O';
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var b = t.closest('[data-dd]');
+  if (b) { toggleDD(b); return; }
+  var mg = t.closest('[data-mg]');
+  if (mg) {
+    var box = document.getElementById('mg-' + mg.getAttribute('data-mg'));
+    var o = mg.getAttribute('aria-expanded') === 'true';
+    mg.setAttribute('aria-expanded', o ? 'false' : 'true');
+    box.hidden = o;
+    return;
+  }
+  if (t.closest('#burger')) { setMobile(document.getElementById('mpanel').hidden); return; }
+  var a = t.closest('a[href^="#/"]');
+  if (a && a.getAttribute('href') === location.hash) { route(); return; }
+  if (!t.closest('.dd')) closeDD();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { closeDD(); setMobile(false); }
+});
+window.addEventListener('hashchange', function () { route(); });
+window.addEventListener('resize', function () { if (window.innerWidth > 1020) setMobile(false); });
+
+/* ---------- Arranque: se pinta con la copia y luego se leen los TXT de GitHub ---------- */
+document.getElementById('foot').textContent = 'L I B R O · cuaderno de trabajo · versión del ' + CFG.hecha + ' · oculta a los buscadores';
+var onGitHub = /\.github\.io$/.test(location.hostname);
+STATE.mode = onGitHub ? 'live' : 'preview';
+route();
+
+var names = Object.keys(TXT_FALLBACK);
+Promise.all(names.map(function (n) {
+  return fetch('textos/' + n + '.txt?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (t) { if (/<!doctype|<html/i.test(t)) throw new Error('html'); STATE.txt[n] = t; return true; })
+    .catch(function () { return false; });
+})).then(function (res) {
+  if (onGitHub && res.indexOf(false) >= 0) STATE.mode = 'copy';
+  route(true);
+});
+})();
+</script>
+</body>
+</html>

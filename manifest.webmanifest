@@ -1,0 +1,14 @@
+{
+  "name": "L I B R O",
+  "short_name": "L I B R O",
+  "description": "Cuaderno de trabajo del libro.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF2F7",
+  "theme_color": "#EEF2F7",
+  "icons": [
+    { "src": "icono-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
