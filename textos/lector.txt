@@ -1,0 +1,3 @@
+# LECTOR · A quién se dirige el libro: qué sabe ya, qué le preocupa y qué busca.
+# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.
+

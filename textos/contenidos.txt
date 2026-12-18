@@ -1,0 +1,3 @@
+# CONTENIDOS · Lo que puede acabar escrito en el libro: ideas, argumentos, episodios, ejemplos e historias. Las fuentes van en investigacion-y-fuentes.txt.
+# Escribe debajo. Deja una línea en blanco entre una idea y otra. Las líneas que empiezan por # no salen en la web.
+

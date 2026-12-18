@@ -2,7 +2,7 @@
 
 Cuaderno de trabajo del libro. Sigue el mismo orden que la carpeta «L I B R O» del Mac y que la lista «L I B R O» de Recordatorios.
 
-Web: https://manelferrerg.github.io/libro-c327y/
+Web: https://manelferrerg.github.io/libro/
 
 ## Qué hay en este repositorio
 
